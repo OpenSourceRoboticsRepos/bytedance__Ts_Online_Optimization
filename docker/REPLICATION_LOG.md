@@ -122,7 +122,8 @@ The paper's EuRoC statements are confirmed:
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2025/repos/bytedance__Ts_Online_Optimization
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/bytedance__Ts_Online_Optimization.git
+cd bytedance__Ts_Online_Optimization
 DOCKER_BUILDKIT=0 docker build --cpuset-cpus 0-2 -t osrr/bytedance__ts_online_optimization:upstream -f docker/Dockerfile .
 docker build --progress=plain -t osrr/bytedance__ts_online_optimization:demo -f docker/Dockerfile.demo .
 docker/demo/fetch_euroc.sh /path/to/data V1_01_easy MH_05_difficult   # ASL + GT; bags created on first run if /data writable
