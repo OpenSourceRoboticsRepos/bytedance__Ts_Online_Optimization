@@ -51,3 +51,10 @@ Ubuntu 16.04/18.04, ROS Kinetic/Melodic, Ceres 1.12-1.14. `catkin_make`; `roslau
 - Run: `docker run --rm --cpus=3 --name osrr_tsonline -e ROS_DOMAIN_ID=274 -e ROS_MASTER_URI=http://localhost:11574
   -v <data>:/data:ro -v <out>:/out -e OUT=/out osrr/bytedance__ts_online_optimization:demo`
   -> table and `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/bytedance__ts_online_optimization:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/bytedance__ts_online_optimization:demo osrr/bytedance__ts_online_optimization:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
